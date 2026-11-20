@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef, useMemo, useCallback } from "react"
 import { Link, usePathname } from "@/navigation"
-import { LucideIcon, ChevronDown, GraduationCap, BookOpen, Users, FileText, Menu, X, Trophy, Award, Star } from "lucide-react"
+import { LucideIcon, ChevronDown, GraduationCap, BookOpen, Users, FileText, Menu, X, Trophy, Award, Star, ClipboardList } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useTranslations } from 'next-intl'
 import LanguageSwitcher from "./LanguageSwitcher"
@@ -51,6 +51,7 @@ export default function Navbar() {
     { name: t('services'), url: "/services", icon: ChevronDown, hasMegaMenu: true },
     { name: t('guidance'), url: "/rehberlik", icon: Users },
     { name: t('rankings'), url: "/derecelerimiz", icon: Trophy },
+    { name: t('scholarship'), url: "/bursluluk", icon: ClipboardList },
     { name: t('references'), url: "/references", icon: Award },
     { name: t('contact'), url: "/contact", icon: BookOpen },
   // eslint-disable-next-line react-hooks/exhaustive-deps

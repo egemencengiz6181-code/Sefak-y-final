@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import HeroMain from '@/components/ui/hero-main';
 import ServicesGrid from '@/components/sections/ServicesGrid';
+import ScholarshipSection from '@/components/sections/ScholarshipSection';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -54,6 +55,7 @@ export default async function IndexPage({
     <>
       <div className="relative z-10">
         <HeroMain />
+        <ScholarshipSection />
         <ServicesGrid />
 
         {/* Neden Biz */}

@@ -57,7 +57,21 @@ export async function POST(req: NextRequest) {
     let subject = '';
     let html = '';
 
-    if (type === 'analysis') {
+    if (type === 'scholarship') {
+      subject = `🎓 Bursluluk Başvurusu — ${data.studentName || 'İsimsiz'} — ${data.session || ''}`;
+      html = shell(
+        '🎓 Yeni Bursluluk Sınavı Başvurusu',
+        rows([
+          ['Sınav Tarihi', data.session],
+          ['Öğrenci Ad Soyad', data.studentName],
+          ['Öğrencinin Okulu', data.school],
+          ['Öğrenci Cep', data.studentPhone],
+          ['Öğrencinin Sınıfı', data.grade],
+          ['Veli Ad Soyad', data.parentName],
+          ['Veli Cep', data.parentPhone],
+        ])
+      );
+    } else if (type === 'analysis') {
       subject = `📋 Yeni Ön Görüşme Talebi — ${data.path === 'existing' ? 'Kayıtlı Öğrenci Velisi' : 'Yeni Kayıt'}`;
       html = shell(
         '📋 Yeni Ön Görüşme Talebi',
