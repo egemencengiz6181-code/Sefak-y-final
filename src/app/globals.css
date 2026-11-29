@@ -466,3 +466,7 @@ body {
   pointer-events: none;
 }
 
+
+/* Hide scrollbar but keep scrolling (programs carousel, tabs) */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
