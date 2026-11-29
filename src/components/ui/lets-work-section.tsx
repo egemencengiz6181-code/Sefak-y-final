@@ -38,67 +38,60 @@ export default function LetsWorkSection() {
   const inputCls = "w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E21F26]/40 focus:border-[#E21F26] rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all";
 
   return (
-    <section className="py-32 relative overflow-hidden bg-transparent">
-      {/* Okul arka plan görseli */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/okul/okul.jpeg"
-          alt="Sefaköy Final LGS Dershanesi"
-          fill
-          className="object-cover opacity-[0.12] mix-blend-luminosity"
-          priority={false}
-        />
-        {/* Üstten ve alttan kararan gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
-      </div>
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+    <section className="py-16 md:py-24 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col items-center text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-black/5 dark:border-white/5 bg-black/5 dark:bg-white/5 mb-8">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-            </span>
-            <span className="text-xs font-medium text-foreground/60 uppercase tracking-widest">
-              {t('available')}
-            </span>
-          </div>
+          {/* CTA panel — always dark so it reads as the page's closing moment */}
+          <div className="relative w-full overflow-hidden rounded-[40px] bg-[#0b0b14] px-6 py-20 md:py-28 mb-10">
+            <Image
+              src="/okul/okul.jpeg"
+              alt="Sefaköy Final LGS Dershanesi sınıfı"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover opacity-25"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-[#E21F26]/40 via-[#0b0b14]/80 to-[#2E3192]/60" />
 
-          {/* Title */}
-          <h2
-            className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-tight mb-8 bg-gradient-to-b from-slate-900 to-slate-900/40 dark:from-white dark:to-white/40 bg-clip-text text-transparent"
-          >
-            {t('title')}
-          </h2>
-
-          <p
-            className="text-xl md:text-2xl text-foreground/40 font-light mb-12 max-w-2xl"
-          >
-            {t('subtitle')}
-          </p>
-
-          {/* CTA buttons */}
-          <div
-            className="flex flex-col sm:flex-row gap-6 items-center mb-10"
-          >
-            <button
-              onClick={() => setShowForm(!showForm)}
-              className="group relative inline-flex items-center gap-3 px-10 py-5 rounded-full bg-[#E21F26] text-white font-medium transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(226,31,38,0.3)] hover:shadow-[0_0_30px_rgba(226,31,38,0.5)]"
-            >
-              <MessageCircle className="w-5 h-5" />
-              <span>{t('cta')}</span>
-              <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showForm ? 'rotate-180' : ''}`} />
-            </button>
-
-            <a
-              href="mailto:sefakoy.finalabd@gmail.com"
-              className="flex items-center gap-3 text-foreground/60 hover:text-slate-900 dark:hover:text-white transition-colors group min-w-0"
-            >
-              <div className="w-12 h-12 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/5 transition-all shrink-0">
-                <Mail className="w-5 h-5" />
+            <div className="relative z-10 flex flex-col items-center">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/10 mb-8">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                </span>
+                <span className="text-xs font-semibold text-white/80 uppercase tracking-widest">
+                  {t('available')}
+                </span>
               </div>
-              <span className="font-light text-sm sm:text-base truncate">sefakoy.finalabd@gmail.com</span>
-            </a>
+
+              <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter leading-[1.05] mb-6 text-white">
+                {t('title')}
+              </h2>
+
+              <p className="text-lg md:text-2xl text-white/60 font-light mb-12 max-w-2xl">
+                {t('subtitle')}
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center">
+                <button
+                  onClick={() => setShowForm(!showForm)}
+                  className="group inline-flex items-center gap-3 px-9 py-4 rounded-full bg-[#E21F26] hover:bg-[#BE1821] text-white font-semibold transition-all hover:scale-105 active:scale-95 shadow-[0_10px_40px_-10px_rgba(226,31,38,0.8)]"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>{t('cta')}</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showForm ? 'rotate-180' : ''}`} />
+                </button>
+
+                <a
+                  href="mailto:sefakoy.finalabd@gmail.com"
+                  className="flex items-center gap-3 text-white/70 hover:text-white transition-colors group min-w-0"
+                >
+                  <span className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white/10 transition-all shrink-0">
+                    <Mail className="w-5 h-5" />
+                  </span>
+                  <span className="text-sm sm:text-base truncate">sefakoy.finalabd@gmail.com</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Inline contact form — CSS transition */}
@@ -135,8 +128,6 @@ export default function LetsWorkSection() {
         </div>
       </div>
 
-      {/* Background Ambience */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5  rounded-full pointer-events-none z-[1]" />
     </section>
   );
 }

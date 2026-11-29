@@ -15,7 +15,7 @@ export default async function ServicesSection() {
   }));
 
   return (
-    <section className="py-28 md:py-32 relative overflow-hidden bg-transparent" aria-labelledby="programs-heading">
+    <section className="pt-20 pb-12 md:py-28 relative overflow-hidden bg-transparent" aria-labelledby="programs-heading">
       <div className="max-w-7xl mx-auto px-6 mb-12">
         <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-primary mb-4">{t('title')}</h2>
         <h3 id="programs-heading" className="text-4xl md:text-6xl font-bold tracking-tighter text-slate-900 dark:text-white max-w-3xl">

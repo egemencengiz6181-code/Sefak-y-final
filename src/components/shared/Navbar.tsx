@@ -108,8 +108,10 @@ export default function Navbar() {
   return (
     <>
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 w-full px-6 md:px-12 py-5 flex items-center justify-between pointer-events-none transition-colors duration-300",
-      isScrolled && "max-md:bg-white max-md:dark:bg-neutral-950 max-md:shadow-sm"
+      "fixed top-0 left-0 right-0 z-50 w-full px-6 md:px-12 flex items-center justify-between pointer-events-none transition-all duration-300",
+      isScrolled
+        ? "py-2.5 bg-[#f4f4f8]/95 dark:bg-[#0a0a0f]/95 border-b border-black/[0.06] dark:border-white/[0.06] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)]"
+        : "py-5 border-b border-transparent"
     )}>
       {/* Logo - Sol Taraf */}
       <div className="pointer-events-auto w-[200px] md:w-[260px] flex items-center">
@@ -119,7 +121,7 @@ export default function Navbar() {
             alt="Sefaköy Final LGS Dershanesi" 
             width={240} 
             height={72} 
-            className="h-[64px] md:h-[80px] w-auto object-contain"
+            className={cn("w-auto object-contain transition-all duration-300", isScrolled ? "h-[52px] md:h-[60px]" : "h-[64px] md:h-[80px]")}
             priority
           />
         </Link>
@@ -148,7 +150,7 @@ export default function Navbar() {
                   className={cn(
                     "relative cursor-pointer text-sm font-semibold whitespace-nowrap px-4 xl:px-5 py-2 rounded-full transition-colors flex items-center gap-2",
                     "text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white",
-                    isActive && "text-black dark:text-white"
+                    isActive && "text-[#E21F26] dark:text-white"
                   )}
                 >
                   <span className="relative z-10 flex items-center gap-2">
@@ -157,13 +159,9 @@ export default function Navbar() {
                   </span>
                   
                   {isActive && (
-                    <div className="absolute inset-0 bg-primary/10 rounded-full -z-10">
-                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-1 bg-primary-light rounded-t-full shadow-[0_-4px_8px_0_rgba(139,92,246,0.8)]">
-                        <div className="absolute w-12 h-6 bg-primary/20 blur-md -top-2 -left-2" />
-                        <div className="absolute w-8 h-6 bg-primary/20 blur-md -top-1" />
-                        <div className="absolute w-4 h-4 bg-primary/20 blur-sm top-0 left-2" />
-                      </div>
-                    </div>
+                    <span className="absolute inset-0 bg-[#E21F26]/[0.08] rounded-full -z-10">
+                      <span className="absolute -bottom-px left-1/2 -translate-x-1/2 w-5 h-[3px] rounded-full bg-[#E21F26]" />
+                    </span>
                   )}
                 </Link>
               </div>

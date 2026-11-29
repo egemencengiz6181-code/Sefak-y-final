@@ -19,7 +19,7 @@ const stats = [
 
 const SectionWithMockup: React.FC<SectionWithMockupProps> = ({ title, description, badge }) => {
   return (
-    <section className="relative bg-white dark:bg-black overflow-hidden py-28 md:py-40">
+    <section className="relative bg-white dark:bg-black overflow-hidden py-24 md:py-32">
       {/* Border lines */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
       <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
