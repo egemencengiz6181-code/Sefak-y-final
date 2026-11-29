@@ -50,6 +50,11 @@ function shell(heading: string, inner: string): string {
 }
 
 export async function POST(req: NextRequest) {
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    console.error('[Contact API] SMTP_USER / SMTP_PASS is not set');
+    return NextResponse.json({ success: false, code: 'NO_SMTP_CREDENTIALS' }, { status: 500 });
+  }
+
   try {
     const body = await req.json();
     const { type, ...data } = body;
@@ -124,8 +129,10 @@ export async function POST(req: NextRequest) {
     }
 
     await transporter.sendMail({
-      from: '"Sefaköy Final LGS Dershanesi" <sefakoy.finalabd@gmail.com>',
-      to: 'sefakoy.finalabd@gmail.com',
+      // Many SMTP servers reject a From address that differs from the
+      // authenticated account, so send as the SMTP user.
+      from: `"Sefaköy Final LGS Dershanesi" <${process.env.SMTP_USER}>`,
+      to: process.env.CONTACT_TO ?? 'sefakoy.finalabd@gmail.com',
       subject,
       html,
     });
@@ -137,7 +144,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('[Contact API] Error:', err);
-    // Don't surface SMTP internals to the browser.
-    return NextResponse.json({ success: false }, { status: 500 });
+    // Only the short nodemailer error code (e.g. EAUTH, ECONNECTION) — never
+    // the message, which can contain server details.
+    const code = (err as { code?: string })?.code ?? 'UNKNOWN';
+    return NextResponse.json({ success: false, code }, { status: 500 });
   }
 }
