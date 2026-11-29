@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
+import { showSuccessPopup } from '@/components/shared/SuccessPopup';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -26,6 +27,7 @@ export default function LetsWorkSection() {
         body: JSON.stringify({ type: 'contact', ...form }),
       });
       setSent(true);
+      showSuccessPopup();
     } catch (err) {
       console.error(err);
     } finally {

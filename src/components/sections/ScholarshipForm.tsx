@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { CheckCircle2, CalendarDays } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { showSuccessPopup } from '@/components/shared/SuccessPopup';
 
 export const EXAM_SESSIONS = [
   '9 Ocak Cumartesi 11.00',
@@ -121,6 +122,7 @@ export default function ScholarshipForm({ className }: { className?: string }) {
       });
       if (!res.ok) throw new Error('request failed');
       setSuccess(true);
+      showSuccessPopup();
       setForm(INITIAL);
     } catch {
       setError(true);

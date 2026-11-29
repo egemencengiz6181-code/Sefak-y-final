@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
+import { showSuccessPopup } from '@/components/shared/SuccessPopup';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -158,6 +159,7 @@ export default function AnalysisModal() {
       const data = await res.json();
       console.log("[AnalysisModal] Response:", data);
       setSuccess(true);
+      showSuccessPopup();
       setStep(totalSteps);
     } catch (e) {
       console.error(e);

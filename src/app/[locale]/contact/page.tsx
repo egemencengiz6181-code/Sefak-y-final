@@ -5,6 +5,7 @@ import { MapPin, Phone, Mail, Send, Loader2, CheckCircle2 } from 'lucide-react';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Reveal from '@/components/shared/Reveal';
+import { showSuccessPopup } from '@/components/shared/SuccessPopup';
 
 const LocationMap = dynamic(() => import('@/components/shared/LocationMap'), { ssr: false, loading: () => <div className="h-[450px] bg-background" /> });
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), { ssr: false, loading: () => <div className="h-64" /> });
@@ -32,6 +33,7 @@ export default function ContactPage() {
       if (!res.ok) throw new Error('request failed');
       setForm(INITIAL);
       setStatus('sent');
+      showSuccessPopup();
     } catch {
       setStatus('error');
     }

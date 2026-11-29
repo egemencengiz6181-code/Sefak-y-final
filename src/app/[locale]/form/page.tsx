@@ -7,6 +7,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
+import { showSuccessPopup } from '@/components/shared/SuccessPopup';
 
 interface FormData {
   studentName: string;
@@ -74,6 +75,7 @@ Not: ${form.note || 'Yok'}
 
       if (res.ok) {
         setSuccess(true);
+        showSuccessPopup();
       } else {
         alert('Bir hata oluştu. Lütfen tekrar deneyin.');
       }
