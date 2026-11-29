@@ -19,7 +19,7 @@ export interface Submission {
 const TABLE = 'form_submissions';
 
 function config() {
-  const url = process.env.SUPABASE_URL?.replace(/\/+$/, '');
+  const url = process.env.SUPABASE_URL?.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
   const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   return url && key ? { url, key } : null;
 }
