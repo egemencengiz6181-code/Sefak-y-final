@@ -5,10 +5,10 @@ import { CheckCircle2, CalendarDays } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export const EXAM_SESSIONS = [
-  '16 Ocak Cumartesi 11.00',
-  '16 Ocak Cumartesi 14.00',
-  '17 Ocak Pazar 11.00',
-  '17 Ocak Pazar 14.00',
+  '9 Ocak Cumartesi 11.00',
+  '9 Ocak Cumartesi 14.00',
+  '10 Ocak Pazar 11.00',
+  '10 Ocak Pazar 14.00',
 ] as const;
 
 export const GRADES = [

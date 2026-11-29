@@ -11,7 +11,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const title = 'Bursluluk Sınavı Başvuru Formu | Sefaköy Final';
   const description =
-    'Sefaköy Final bursluluk sınavı başvuru formu. 16-17 Ocak tarihlerinde yapılacak sınava 7., 8., 11. ve 12. sınıf öğrencileri için hemen başvurun.';
+    'Sefaköy Final bursluluk sınavı başvuru formu. 9-10 Ocak tarihlerinde yapılacak sınava 7., 8., 11. ve 12. sınıf öğrencileri için hemen başvurun.';
   const url = `${origin}/${locale}/bursluluk`;
   return {
     title,

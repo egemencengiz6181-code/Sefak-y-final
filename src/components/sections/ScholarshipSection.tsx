@@ -11,7 +11,7 @@ export default function ScholarshipSection() {
             Bursluluk Başvuru Formu
           </p>
           <p className="text-foreground/50 max-w-xl mx-auto">
-            16 – 17 Ocak tarihlerinde yapılacak bursluluk sınavımız için yerinizi şimdi ayırtın.
+            9 – 10 Ocak tarihlerinde yapılacak bursluluk sınavımız için yerinizi şimdi ayırtın.
           </p>
         </div>
         <ScholarshipForm />
