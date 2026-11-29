@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
+import { insertSubmission, isDbConfigured, type FormType } from '@/lib/submissions';
 
 // Declared here rather than via vercel.json "functions", whose glob has to
 // match the compiled output and fails the deploy when it doesn't.
@@ -49,15 +50,46 @@ function shell(heading: string, inner: string): string {
   `;
 }
 
+const isSmtpConfigured = () => !!(process.env.SMTP_USER && process.env.SMTP_PASS);
+
+function str(v: unknown): string | null {
+  return typeof v === 'string' && v.trim() ? v.trim().slice(0, 500) : null;
+}
+
+/** Normalises every form on the site into one row for the panel. */
+function toRow(type: unknown, data: Record<string, unknown>) {
+  let form_type: FormType = 'contact';
+  if (type === 'scholarship') form_type = 'scholarship';
+  else if (type === 'analysis') form_type = 'analysis';
+  else if (typeof data.subject === 'string' && data.subject.startsWith('Reklam Formu')) form_type = 'landing';
+
+  const name = form_type === 'scholarship' ? str(data.studentName) : str(data.name);
+  const phone = form_type === 'scholarship' ? str(data.parentPhone) : str(data.phone);
+
+  // Cap stored payload size so the endpoint can't be used to dump junk.
+  const clean: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(data).slice(0, 30)) {
+    clean[k.slice(0, 50)] = Array.isArray(v) ? v.slice(0, 30).map((x) => String(x).slice(0, 200)) : String(v ?? '').slice(0, 3000);
+  }
+  return { form_type, name, phone, data: clean };
+}
+
 export async function POST(req: NextRequest) {
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    console.error('[Contact API] SMTP_USER / SMTP_PASS is not set');
-    return NextResponse.json({ success: false, code: 'NO_SMTP_CREDENTIALS' }, { status: 500 });
+  if (!isDbConfigured() && !isSmtpConfigured()) {
+    console.error('[Contact API] Neither Supabase nor SMTP is configured');
+    return NextResponse.json({ success: false, code: 'NOT_CONFIGURED' }, { status: 500 });
+  }
+
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ success: false, code: 'BAD_REQUEST' }, { status: 400 });
   }
 
   try {
-    const body = await req.json();
-    const { type, ...data } = body;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { type, ...data } = body as Record<string, any>;
 
     let subject = '';
     let html = '';
@@ -128,19 +160,39 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await transporter.sendMail({
-      // Many SMTP servers reject a From address that differs from the
-      // authenticated account, so send as the SMTP user.
-      from: `"Sefaköy Final LGS Dershanesi" <${process.env.SMTP_USER}>`,
-      to: process.env.CONTACT_TO ?? 'sefakoy.finalabd@gmail.com',
-      subject,
-      html,
-    });
+    // Save to the panel database and send the e-mail independently: the
+    // submission counts as received if at least one of them works.
+    const [db, mail] = await Promise.allSettled([
+      isDbConfigured()
+        ? insertSubmission(toRow(type, data))
+        : Promise.reject(Object.assign(new Error('db off'), { code: 'NO_DB' })),
+      isSmtpConfigured()
+        ? transporter.sendMail({
+            // Many SMTP servers reject a From address that differs from the
+            // authenticated account, so send as the SMTP user.
+            from: `"Sefaköy Final LGS Dershanesi" <${process.env.SMTP_USER}>`,
+            to: process.env.CONTACT_TO ?? 'sefakoy.finalabd@gmail.com',
+            subject,
+            html,
+          })
+        : Promise.reject(Object.assign(new Error('smtp off'), { code: 'NO_SMTP' })),
+    ]);
+
+    const codeOf = (r: PromiseSettledResult<unknown>) =>
+      r.status === 'rejected' ? ((r.reason as { code?: string })?.code ?? 'UNKNOWN') : 'OK';
 
     // Deliberately not logging `data` — it holds names, phone numbers and
     // e-mail addresses that should not end up in the platform logs.
-    console.log('[Contact API] Email sent:', subject);
+    console.log('[Contact API]', subject, '| db:', codeOf(db), '| mail:', codeOf(mail));
+    if (db.status === 'rejected' && codeOf(db) !== 'NO_DB') console.error('[Contact API] DB error:', db.reason);
+    if (mail.status === 'rejected' && codeOf(mail) !== 'NO_SMTP') console.error('[Contact API] Mail error:', mail.reason);
 
+    if (db.status === 'rejected' && mail.status === 'rejected') {
+      return NextResponse.json(
+        { success: false, code: `db:${codeOf(db)} mail:${codeOf(mail)}` },
+        { status: 500 }
+      );
+    }
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error('[Contact API] Error:', err);
