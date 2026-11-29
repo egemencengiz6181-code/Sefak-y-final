@@ -19,6 +19,83 @@ const inter = Inter({
   fallback: ['system-ui', '-apple-system', 'sans-serif'],
 });
 
+const ORIGIN = 'https://www.sefakoyfinal.com';
+
+const SERVICES: { slug: string; name: string }[] = [
+  { slug: 'ilkokul-grubu', name: 'İlkokul Grubu (1-4. Sınıf)' },
+  { slug: '5-sinif', name: '5. Sınıf' },
+  { slug: '6-sinif', name: '6. Sınıf' },
+  { slug: '7-sinif', name: '7. Sınıf' },
+  { slug: '8-sinif', name: '8. Sınıf' },
+  { slug: '8-sinif-vip', name: '8. Sınıf VIP' },
+  { slug: '9-sinif', name: '9. Sınıf' },
+  { slug: '10-sinif', name: '10. Sınıf' },
+  { slug: '11-sinif', name: '11. Sınıf' },
+  { slug: '12-sinif', name: '12. Sınıf' },
+  { slug: 'mezun', name: 'Mezun' },
+  { slug: 'ozel-ders', name: 'Özel Ders' },
+  { slug: 'deneme-kulubu', name: 'Deneme Kulübü' },
+];
+
+
+// Structured data for search engines and AI answer engines (Google, Bing,
+// ChatGPT, Perplexity …). Keep facts here in sync with the visible site copy.
+const JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['EducationalOrganization', 'LocalBusiness'],
+      '@id': `${ORIGIN}/#organization`,
+      name: 'Sefaköy Final LGS Dershanesi',
+      alternateName: ['Sefaköy Final', 'Sefaköy Final Dershanesi', 'Final Sefaköy'],
+      url: ORIGIN,
+      logo: `${ORIGIN}/logos/sefak%C3%B6ylogo.png`,
+      image: `${ORIGIN}/okul2/okul-giris.jpg`,
+      description:
+        "İstanbul Küçükçekmece Sefaköy'de LGS ve YKS (TYT-AYT) hazırlık kursu. 4-8. sınıf ortaokul, 9-12. sınıf lise ve mezun grupları; deneyimli öğretmenler ve kişisel takip.",
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Kartaltepe Mahallesi Halkalı Caddesi 2. Orkide Sokak No: 2',
+        addressLocality: 'Küçükçekmece',
+        addressRegion: 'İstanbul',
+        addressCountry: 'TR',
+      },
+      areaServed: ['Sefaköy', 'Küçükçekmece', 'Halkalı', 'Bahçelievler', 'Avcılar', 'Bakırköy', 'İstanbul'].map(
+        (name) => ({ '@type': 'Place', name })
+      ),
+      telephone: '+902126011500',
+      email: 'sefakoy.finalabd@gmail.com',
+      priceRange: '₺₺',
+      sameAs: ['https://www.instagram.com/sefakoyfinal/'],
+      knowsAbout: ['LGS hazırlık', 'YKS hazırlık', 'TYT', 'AYT', 'Bursluluk sınavı', 'Ortaokul takviye', 'Lise takviye', 'Özel ders'],
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '09:00',
+          closes: '21:00',
+        },
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Programlarımız',
+        itemListElement: SERVICES.map(({ slug, name }) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Course', name: `${name} — Sefaköy Final`, description: `${name} programı`, url: `${ORIGIN}/tr/services/${slug}`, provider: { '@id': `${ORIGIN}/#organization` } },
+        })),
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${ORIGIN}/#website`,
+      url: ORIGIN,
+      name: 'Sefaköy Final LGS Dershanesi',
+      inLanguage: 'tr-TR',
+      publisher: { '@id': `${ORIGIN}/#organization` },
+    },
+  ],
+};
+
 export function generateStaticParams() {
   return locales.map((locale) => ({locale}));
 }
@@ -118,33 +195,7 @@ export default async function LocaleLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'EducationalOrganization',
-              name: 'Sefaköy Final LGS Dershanesi',
-              alternateName: 'Sefaköy Final',
-              url: 'https://www.sefakoyfinal.com',
-              logo: 'https://www.sefakoyfinal.com/logos/sefak%C3%B6ylogo.png',
-              description: 'İstanbul Küçükçekmece Sefaköy\'de LGS ve YKS hazırlık kursu. 46 yıllık deneyim, %94 başarı oranı.',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: 'Sefaköy',
-                addressLocality: 'Küçükçekmece',
-                addressRegion: 'İstanbul',
-                addressCountry: 'TR',
-              },
-              telephone: '+902126011500',
-              email: 'sefakoy.finalabd@gmail.com',
-              sameAs: ['https://www.instagram.com/sefakoyfinal/'],
-              openingHoursSpecification: [
-                {
-                  '@type': 'OpeningHoursSpecification',
-                  dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-                  opens: '09:00',
-                  closes: '21:00',
-                },
-              ],
-            }),
+            __html: JSON.stringify(JSON_LD),
           }}
         />
       </head>

@@ -98,14 +98,6 @@ Not: ${form.note || 'Yok'}
 
   return (
     <div className="min-h-screen pt-32 pb-24 relative overflow-hidden bg-gradient-to-b from-background via-background to-muted">
-      {/* Subtle glow */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] opacity-[0.08] pointer-events-none rounded-full"
-        style={{
-          background: 'radial-gradient(circle, #E21F26 0%, #2E3192 50%, transparent 80%)',
-        }}
-      />
-
       <div className="max-w-2xl mx-auto px-6 relative z-10">
         {/* Logo */}
         <Reveal direction="down" className="flex justify-center mb-12">

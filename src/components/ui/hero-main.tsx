@@ -16,22 +16,11 @@ export default function HeroMain() {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* ── SIMPLE GRADIENT BACKGROUND ── */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-background via-background to-muted" />
-
-      {/* ── VIGNETTE OVERLAY ── */}
-      <div className="absolute inset-0 z-[2] bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,transparent_40%,rgba(255,255,255,0.82)_100%)] dark:bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,transparent_40%,rgba(0,0,0,0.82)_100%)]" />
-
-      {/* ── SUBTLE GLOW — CSS only, no blur ── */}
+      {/* ── BACKGROUND — soft top wash + faint grid, no circles ── */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#E21F26]/[0.04] via-background to-background dark:from-[#E21F26]/[0.06]" />
       <div
-        className="absolute z-[2] w-[600px] h-[600px] rounded-full opacity-[0.12] pointer-events-none"
-        style={{
-          background: "radial-gradient(circle, #E21F26 0%, #2E3192 50%, transparent 80%)",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          animation: "hero-glow-pulse 14s ease-in-out infinite",
-        }}
+        aria-hidden="true"
+        className="absolute inset-0 z-[1] pointer-events-none opacity-[0.35] dark:opacity-[0.15] [background-image:linear-gradient(to_right,rgba(15,23,42,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.06)_1px,transparent_1px)] dark:[background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"
       />
 
       {/* ── CONTENT ── */}

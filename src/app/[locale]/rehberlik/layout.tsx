@@ -23,7 +23,6 @@ export async function generateMetadata({
       canonical: path,
       languages: {
         tr: `${origin}/tr/rehberlik`,
-        en: `${origin}/en/rehberlik`,
       },
     },
     openGraph: {

@@ -64,11 +64,6 @@ body {
 }
 
 /* ── Performance: CSS animations replacing heavy framer-motion ──────────── */
-@keyframes hero-glow-pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.07); }
-}
-
 @keyframes float-up {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-14px); }

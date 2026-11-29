@@ -24,10 +24,6 @@ const SectionWithMockup: React.FC<SectionWithMockupProps> = ({ title, descriptio
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
       <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
 
-      {/* Ambient glows — static, no JS */}
-      <div className="pointer-events-none absolute -top-40 -left-40 w-[640px] h-[640px] rounded-full bg-[#E21F26]/[0.06] " />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 w-[480px] h-[480px] rounded-full bg-[#2E3192]/[0.08] " />
-
       <div className="relative z-10 max-w-[1200px] mx-auto px-6 md:px-10">
 
         {/* ── Header ── */}
