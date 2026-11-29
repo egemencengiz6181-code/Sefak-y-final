@@ -119,7 +119,7 @@ Not: ${form.note || 'Yok'}
                 <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-b from-slate-900 to-slate-900/40 dark:from-white dark:to-white/40 bg-clip-text text-transparent">
                   {t('title')}
                 </h1>
-                <p className="text-lg text-foreground/50 font-light max-w-lg mx-auto">
+                <p className="text-lg text-foreground/70 font-light max-w-lg mx-auto">
                   {t('subtitle')}
                 </p>
               </div>
@@ -285,7 +285,7 @@ Not: ${form.note || 'Yok'}
               </div>
               <div className="space-y-4">
                 <h2 className="text-4xl font-bold text-foreground">{t('success.title')}</h2>
-                <p className="text-xl text-foreground/50 max-w-md mx-auto">
+                <p className="text-xl text-foreground/70 max-w-md mx-auto">
                   {t('success.message')}
                 </p>
               </div>

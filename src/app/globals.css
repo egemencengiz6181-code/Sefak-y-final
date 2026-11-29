@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* Stored as space-separated RGB channels, not hex, so Tailwind's alpha
-   modifiers (bg-background/95, text-foreground/40, ...) can compose them.
+   modifiers (bg-background/95, text-foreground/60, ...) can compose them.
    With a hex value these utilities silently generate no CSS at all, which
    left panels transparent and muted text uncoloured. */
 :root {

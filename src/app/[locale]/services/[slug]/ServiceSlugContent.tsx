@@ -4,13 +4,9 @@ import Reveal from '@/components/shared/Reveal';
 import Image from 'next/image';
 import { Link } from '@/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Cpu, MessageCircle } from 'lucide-react';
-import { HeroHighlight } from '@/components/ui/hero-highlight';
 import dynamic from 'next/dynamic';
 
-const MarketingBadges = dynamic(() => import('@/components/ui/marketing-badges'), {
-  ssr: false,
-  loading: () => <div className="h-24" />,
-});
+import ProgramsCarousel, { type Program } from '@/components/sections/ProgramsCarousel';
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), {
   ssr: false,
   loading: () => <div className="h-64" />,
@@ -19,13 +15,13 @@ const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'
 function PhaseCard({ title, text, index }: { title: string; text: string; index: number }) {
   const num = String(index + 1).padStart(2, '0');
   return (
-    <Reveal onScroll delay={index * 100} className="relative p-8 rounded-3xl border border-black/5 dark:border-white/5 bg-black/[0.03] dark:bg-white/[0.03] bg-background/90 hover:border-[#E21F26]/20 hover:bg-black/[0.05] dark:hover:bg-white/[0.05] transition-all duration-500 group">
+    <Reveal onScroll delay={index * 100} className="relative p-8 rounded-[28px] border border-black/[0.07] dark:border-white/10 bg-white dark:bg-white/[0.03] hover:-translate-y-1 hover:border-[#E21F26]/30 hover:shadow-[0_20px_50px_-24px_rgba(226,31,38,0.35)] transition-all duration-300 group">
       <div className="text-7xl font-black text-black/[0.04] dark:text-white/[0.04] group-hover:text-[#E21F26]/10 transition-colors duration-500 absolute top-4 right-6 leading-none select-none">
         {num}
       </div>
       <div className="w-8 h-[2px] bg-gradient-to-r from-[#E21F26] to-[#2E3192] rounded-full mb-6" />
       <h3 className="text-base font-bold text-slate-900 dark:text-white mb-4 pr-8 leading-snug">{title}</h3>
-      <p className="text-foreground/45 leading-relaxed text-sm">{text}</p>
+      <p className="text-slate-600 dark:text-white/60 leading-relaxed text-sm">{text}</p>
     </Reveal>
   );
 }
@@ -40,6 +36,7 @@ function ToolBadge({ label }: { label: string }) {
 }
 
 interface Props {
+  otherPrograms: Program[];
   slug: string;
   images: { hero: string; tech: string; alt: string };
   i18n: {
@@ -71,20 +68,19 @@ interface Props {
   };
 }
 
-export default function ServiceSlugContent({ slug, images, i18n }: Props) {
+export default function ServiceSlugContent({ slug, images, i18n, otherPrograms }: Props) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* ── AMBIENT GLOW ─────────────────────────────────────────────── */}
       {/* absolute, not fixed: a fixed 900px layer stays composited and repaints
           against the scrolling page on every frame. */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[#E21F26]/8 rounded-full pointer-events-none -z-10" />
 
       {/* ── BACK NAV ─────────────────────────────────────────────────── */}
       <div className="max-w-5xl mx-auto px-6 pt-36 pb-0">
         <Reveal direction="left">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm text-foreground/40 hover:text-[#E21F26] transition-colors group"
+            className="inline-flex items-center gap-2 text-sm text-foreground/60 hover:text-[#E21F26] transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             {i18n.back}
@@ -99,30 +95,27 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
           <span className="flex-1 h-px bg-gradient-to-r from-[#E21F26]/40 to-transparent" />
         </Reveal>
 
-        <Reveal as="h1" delay={100} className="text-5xl md:text-7xl font-bold tracking-tighter leading-[1.04] bg-gradient-to-b from-slate-900 to-slate-900/50 dark:from-white dark:to-white/50 bg-clip-text text-transparent mb-10">
+        <Reveal as="h1" delay={100} className="text-5xl md:text-7xl font-bold tracking-tighter leading-[1.04] text-slate-900 dark:text-white mb-8">
           {i18n.item_title}
         </Reveal>
 
-        <HeroHighlight containerClassName="w-full mb-14 border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]">
-          <blockquote className="max-w-3xl mx-auto">
-            <p className="text-xl md:text-2xl font-light leading-relaxed text-foreground/65">{i18n.hero_quote}</p>
-          </blockquote>
-        </HeroHighlight>
+        <blockquote className="max-w-3xl mb-12 pl-6 border-l-[3px] border-[#E21F26]">
+          <p className="text-xl md:text-2xl leading-relaxed text-slate-600 dark:text-white/70">{i18n.hero_quote}</p>
+        </blockquote>
 
-        <Reveal delay={200} className="relative w-full aspect-[21/9] rounded-3xl overflow-hidden border border-black/5 dark:border-white/5">
+        <Reveal delay={200} className="relative w-full aspect-[21/9] rounded-[32px] overflow-hidden">
           <Image
             src={images.hero}
             alt={images.alt}
             fill
             priority
-            className="object-cover opacity-65"
+            className="object-cover"
             sizes="(max-width: 1280px) 100vw, 1280px"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/30 via-transparent to-background/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
           <div className="absolute bottom-8 left-8">
-            <div className="px-4 py-2 rounded-xl bg-background/80 border border-black/10 dark:border-white/10 inline-flex">
-              <span className="text-sm font-bold text-slate-900 dark:text-white">{i18n.item_title}</span>
+            <div className="px-4 py-2 rounded-full bg-white/90 inline-flex">
+              <span className="text-sm font-bold text-slate-900">{i18n.item_title}</span>
             </div>
           </div>
         </Reveal>
@@ -131,11 +124,11 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
       {/* ── INTRO ────────────────────────────────────────────────────── */}
       <section className="max-w-5xl mx-auto px-6 pb-32">
         <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-16 items-start">
-          <Reveal as="aside" onScroll className="lg:sticky lg:top-32 p-8 rounded-3xl border border-black/5 dark:border-white/5 bg-black/[0.03] dark:bg-white/[0.03] bg-background/90">
+          <Reveal as="aside" onScroll className="lg:sticky lg:top-32 p-8 rounded-[28px] border border-black/[0.07] dark:border-white/10 bg-white dark:bg-white/[0.03]">
             <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-[#E21F26] mb-6">{i18n.scope}</h3>
             <ul className="space-y-3">
               {i18n.features?.map((f: string) => (
-                <li key={f} className="flex items-center gap-3 text-sm text-foreground/55">
+                <li key={f} className="flex items-center gap-3 text-sm text-slate-700 dark:text-white/70">
                   <CheckCircle2 className="w-4 h-4 text-[#E21F26] shrink-0" />
                   {f}
                 </li>
@@ -160,8 +153,8 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-slate-900 dark:text-white mb-8 leading-snug">
               {i18n.item_title} {i18n.about_suffix}
             </h2>
-            <p className="text-foreground/55 leading-[1.9] text-lg font-light mb-8">{i18n.intro}</p>
-            <p className="text-foreground/38 leading-[1.9] text-base font-light">{i18n.body}</p>
+            <p className="text-foreground/70 leading-[1.9] text-lg font-light mb-8">{i18n.intro}</p>
+            <p className="text-foreground/60 leading-[1.9] text-base font-light">{i18n.body}</p>
           </Reveal>
         </div>
       </section>
@@ -187,11 +180,11 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
               src={images.tech}
               alt={`${i18n.item_title} technology`}
               fill
-              className="object-cover opacity-55"
+              className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
               loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-[#E21F26]/20 to-background/70" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             <div className="absolute bottom-6 left-6 px-4 py-2 rounded-xl bg-background/80 border border-white/10 inline-flex items-center gap-2">
               <Cpu className="w-3.5 h-3.5 text-[#E21F26]" />
               <span className="text-xs font-semibold text-[#E21F26]">{i18n.tech_section}</span>
@@ -203,7 +196,7 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tighter text-slate-900 dark:text-white mb-6 leading-snug">
               {i18n.tech_title}
             </h2>
-            <p className="text-foreground/50 leading-relaxed mb-8 text-base">{i18n.tech_intro}</p>
+            <p className="text-foreground/70 leading-relaxed mb-8 text-base">{i18n.tech_intro}</p>
             <div className="flex flex-wrap gap-2">
               {i18n.tools.map((tool) => (
                 <ToolBadge key={tool} label={tool.trim()} />
@@ -214,11 +207,12 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
       </section>
 
       {/* ── DISCOVERY ───────────────────────────────────────────────── */}
-      <section className="max-w-7xl mx-auto px-6 py-24 border-t border-black/5 dark:border-white/5">
-        <Reveal onScroll className="text-center mb-16">
-          <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-foreground/30">{i18n.discovery_title}</h2>
-        </Reveal>
-        <MarketingBadges />
+      <section className="py-20 md:py-24 border-t border-black/5 dark:border-white/5">
+        <div className="max-w-7xl mx-auto px-6 mb-10">
+          <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-primary mb-3">Diğer Programlarımız</h2>
+          <p className="text-3xl md:text-5xl font-bold tracking-tighter text-slate-900 dark:text-white">Hedefine uygun programı keşfet.</p>
+        </div>
+        <ProgramsCarousel programs={otherPrograms} />
       </section>
 
       <LetsWorkSection />

@@ -74,7 +74,7 @@ export default function RankingsTabs({ yks, lgs, labels }: Props) {
       {items.length === 0 ? (
         <div className="max-w-md mx-auto text-center py-16 px-6 rounded-2xl border border-dashed border-black/10 dark:border-white/10">
           <GraduationCap className="w-10 h-10 mx-auto mb-4 text-foreground/30" />
-          <p className="text-foreground/50">{labels.empty}</p>
+          <p className="text-foreground/70">{labels.empty}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -96,7 +96,7 @@ export default function RankingsTabs({ yks, lgs, labels }: Props) {
               </div>
               <div className="px-5 py-4">
                 <p className="font-black text-foreground leading-tight">{item.name}</p>
-                <p className="text-sm text-foreground/50 mt-1">
+                <p className="text-sm text-foreground/70 mt-1">
                   {item.school}{item.department && ` · ${item.department}`}
                 </p>
               </div>

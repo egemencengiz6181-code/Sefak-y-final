@@ -201,8 +201,6 @@ export default function AnalysisModal() {
                 className="relative w-full max-w-lg bg-white dark:bg-[#0a0514] border border-[#E21F26]/20 rounded-3xl shadow-[0_0_80px_rgba(226,31,38,0.2)] overflow-hidden my-8"
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Purple glow top */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-[#E21F26]/10 rounded-full pointer-events-none" />
 
                 <div className="relative p-8 max-h-[calc(100vh-4rem)] overflow-y-auto"
                 >

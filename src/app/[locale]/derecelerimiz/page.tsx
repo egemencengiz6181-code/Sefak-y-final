@@ -22,7 +22,7 @@ export default async function RankingsPage() {
           <h1 className="text-4xl md:text-6xl font-black text-foreground leading-tight">
             {t('title')}
           </h1>
-          <p className="text-lg text-foreground/50 max-w-xl mx-auto leading-relaxed">
+          <p className="text-lg text-foreground/70 max-w-xl mx-auto leading-relaxed">
             {t('subtitle')}
           </p>
         </div>

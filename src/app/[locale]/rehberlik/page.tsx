@@ -255,9 +255,6 @@ export default function RehberlikPage() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
 
       {/* ambient glows */}
-      <div className="absolute top-[-80px] left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[#2E3192]/8  rounded-full pointer-events-none -z-10" />
-      <div className="absolute top-[40%] right-[-80px] w-[500px] h-[500px] bg-[#E21F26]/5  rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-0 left-[-80px] w-[400px] h-[400px] bg-[#2E3192]/5  rounded-full pointer-events-none -z-10" />
 
       {/* ══ HERO ════════════════════════════════════════════════════════ */}
       <section className="relative min-h-[85vh] flex items-center pt-32 pb-20 px-6">

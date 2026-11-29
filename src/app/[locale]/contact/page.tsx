@@ -7,7 +7,7 @@ import dynamic from 'next/dynamic';
 import Reveal from '@/components/shared/Reveal';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
 
-const LocationMap = dynamic(() => import('@/components/shared/LocationMap'), { ssr: false, loading: () => <div className="h-[450px] bg-background" /> });
+import LocationMap from '@/components/shared/LocationMap';
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), { ssr: false, loading: () => <div className="h-64" /> });
 
 const INITIAL = { name: '', email: '', subject: '', message: '' };
@@ -40,70 +40,66 @@ export default function ContactPage() {
   };
 
   const inputClass =
-    'w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-sm';
+    'w-full px-5 py-4 rounded-2xl bg-black/[0.03] dark:bg-white/5 border border-black/10 dark:border-white/10 focus:border-[#E21F26] focus:bg-white dark:focus:bg-white/10 outline-none transition-colors text-sm';
 
   return (
     <div className="min-h-screen pt-40 pb-24 relative overflow-hidden bg-transparent z-10">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full pointer-events-none -z-10" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/5 rounded-full pointer-events-none -z-10" />
-
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-24">
+        <div className="text-center mb-16 md:mb-20">
           <Reveal
             as="h1"
-            className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-b from-slate-900 to-slate-900/40 dark:from-white dark:to-white/40 bg-clip-text text-transparent leading-tight"
+            className="text-5xl md:text-7xl font-bold tracking-tighter mb-6 text-slate-900 dark:text-white leading-tight"
           >
             {t('title')}
           </Reveal>
           <Reveal
             as="p"
             delay={100}
-            className="text-xl text-foreground/40 max-w-2xl mx-auto font-light"
+            className="text-xl text-foreground/60 max-w-2xl mx-auto font-light"
           >
             {t('subtitle')}
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <Reveal direction="left" delay={200}>
-            <div className="space-y-12">
-              <div className="flex gap-6 items-start group">
-                <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-accent-muted flex items-center justify-center border border-black/5 dark:border-white/5 transition-colors group-hover:bg-primary/20">
-                  <MapPin className="w-6 h-6 text-primary-light" />
+            <div className="space-y-4">
+              <div className="flex gap-5 items-start group p-6 rounded-[28px] bg-white dark:bg-white/[0.03] border border-black/[0.07] dark:border-white/10">
+                <div className="w-14 h-14 shrink-0 rounded-2xl bg-[#E21F26]/10 flex items-center justify-center transition-colors group-hover:bg-[#E21F26]/20">
+                  <MapPin className="w-6 h-6 text-[#E21F26]" />
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.address')}</h3>
-                  <p className="text-foreground/40 font-light leading-relaxed">
+                  <p className="text-foreground/60 font-light leading-relaxed">
                     Kartaltepe Mahallesi Halkalı Caddesi 2. Orkide Sokak, No: 2, Küçükçekmece/İstanbul
                   </p>
                 </div>
               </div>
 
-              <div className="flex gap-6 items-start group">
-                <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-accent-muted flex items-center justify-center border border-black/5 dark:border-white/5 transition-colors group-hover:bg-primary/20">
-                  <Phone className="w-6 h-6 text-primary-light" />
+              <div className="flex gap-5 items-start group p-6 rounded-[28px] bg-white dark:bg-white/[0.03] border border-black/[0.07] dark:border-white/10">
+                <div className="w-14 h-14 shrink-0 rounded-2xl bg-[#E21F26]/10 flex items-center justify-center transition-colors group-hover:bg-[#E21F26]/20">
+                  <Phone className="w-6 h-6 text-[#E21F26]" />
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.phone')}</h3>
                   <div className="space-y-2">
-                    <a href="tel:+902126011500" className="block text-foreground/40 font-light hover:text-primary-light transition-colors">
+                    <a href="tel:+902126011500" className="block text-foreground/60 font-light hover:text-[#E21F26] transition-colors">
                       0 212 601 15 00
                     </a>
-                    <a href="tel:+905493880884" className="block text-foreground/40 font-light hover:text-primary-light transition-colors">
+                    <a href="tel:+905493880884" className="block text-foreground/60 font-light hover:text-[#E21F26] transition-colors">
                       0 549 388 08 84
                     </a>
                   </div>
                 </div>
               </div>
 
-              <div className="flex gap-6 items-start group">
-                <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-accent-muted flex items-center justify-center border border-black/5 dark:border-white/5 transition-colors group-hover:bg-primary/20">
-                  <Mail className="w-6 h-6 text-primary-light" />
+              <div className="flex gap-5 items-start group p-6 rounded-[28px] bg-white dark:bg-white/[0.03] border border-black/[0.07] dark:border-white/10">
+                <div className="w-14 h-14 shrink-0 rounded-2xl bg-[#E21F26]/10 flex items-center justify-center transition-colors group-hover:bg-[#E21F26]/20">
+                  <Mail className="w-6 h-6 text-[#E21F26]" />
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.email')}</h3>
-                  <a href="mailto:sefakoy.finalabd@gmail.com" className="text-foreground/40 font-light leading-relaxed hover:text-primary-light transition-colors block">
+                  <a href="mailto:sefakoy.finalabd@gmail.com" className="text-foreground/60 font-light leading-relaxed hover:text-[#E21F26] transition-colors block">
                     sefakoy.finalabd@gmail.com
                   </a>
                 </div>
@@ -114,12 +110,12 @@ export default function ContactPage() {
           <Reveal
             direction="right"
             delay={200}
-            className="p-10 rounded-[40px] bg-slate-100 dark:bg-accent-muted border border-black/10 dark:border-white/10 relative"
+            className="p-6 sm:p-10 rounded-[32px] bg-white dark:bg-white/[0.03] border border-black/[0.07] dark:border-white/10 shadow-[0_30px_80px_-40px_rgba(15,23,42,0.25)] relative"
           >
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="contact-name" className="text-sm font-medium text-foreground/40 ml-1">{t('form.name')}</label>
+                  <label htmlFor="contact-name" className="text-sm font-medium text-foreground/60 ml-1">{t('form.name')}</label>
                   <input
                     id="contact-name"
                     type="text"
@@ -130,7 +126,7 @@ export default function ContactPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="contact-email" className="text-sm font-medium text-foreground/40 ml-1">{t('form.email')}</label>
+                  <label htmlFor="contact-email" className="text-sm font-medium text-foreground/60 ml-1">{t('form.email')}</label>
                   <input
                     id="contact-email"
                     type="email"
@@ -142,7 +138,7 @@ export default function ContactPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <label htmlFor="contact-subject" className="text-sm font-medium text-foreground/40 ml-1">{t('form.subject')}</label>
+                <label htmlFor="contact-subject" className="text-sm font-medium text-foreground/60 ml-1">{t('form.subject')}</label>
                 <input
                   id="contact-subject"
                   type="text"
@@ -152,7 +148,7 @@ export default function ContactPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label htmlFor="contact-message" className="text-sm font-medium text-foreground/40 ml-1">{t('form.message')}</label>
+                <label htmlFor="contact-message" className="text-sm font-medium text-foreground/60 ml-1">{t('form.message')}</label>
                 <textarea
                   id="contact-message"
                   rows={4}

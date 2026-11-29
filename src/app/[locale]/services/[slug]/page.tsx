@@ -85,5 +85,13 @@ export default async function ServicePage({
 
   const images = slugImages[slug as ServiceSlug] ?? defaultImages;
 
-  return <ServiceSlugContent slug={slug} images={images} i18n={i18n} />;
+  const otherPrograms = VALID_SLUGS.filter((s) => s !== slug).map((s) => ({
+    slug: s,
+    title: t(`items.${s}.title`),
+    description: t(`items.${s}.description`),
+    href: `/services/${s}`,
+    features: (t.raw(`items.${s}.features`) as string[]).slice(0, 3),
+  }));
+
+  return <ServiceSlugContent slug={slug} images={images} i18n={i18n} otherPrograms={otherPrograms} />;
 }

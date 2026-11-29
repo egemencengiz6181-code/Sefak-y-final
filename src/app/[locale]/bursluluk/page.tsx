@@ -31,7 +31,7 @@ export default function ScholarshipPage() {
           <h1 className="text-4xl md:text-6xl font-black text-foreground leading-tight">
             Bursluluk Sınavı Başvuru Formu
           </h1>
-          <p className="text-lg text-foreground/50 max-w-xl mx-auto leading-relaxed">
+          <p className="text-lg text-foreground/70 max-w-xl mx-auto leading-relaxed">
             Sınav tarihini seçin, bilgilerinizi doldurun; başvurunuzu aldıktan sonra sizinle iletişime geçelim.
           </p>
         </div>

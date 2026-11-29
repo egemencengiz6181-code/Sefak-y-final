@@ -239,7 +239,7 @@ export default function ScholarshipForm({ className }: { className?: string }) {
         </div>
       </div>
 
-      <p className="text-xs text-foreground/50 ml-1">(*) zorunlu alanlar</p>
+      <p className="text-xs text-foreground/70 ml-1">(*) zorunlu alanlar</p>
 
       {error && (
         <p className="text-sm text-[#E21F26] ml-1">Bir hata oluştu. Lütfen tekrar deneyin.</p>

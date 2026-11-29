@@ -10,7 +10,7 @@ export default function ScholarshipSection() {
           <p className="text-3xl md:text-5xl font-bold tracking-tighter leading-tight text-slate-900 dark:text-white">
             Bursluluk Başvuru Formu
           </p>
-          <p className="text-foreground/50 max-w-xl mx-auto">
+          <p className="text-foreground/70 max-w-xl mx-auto">
             9 – 10 Ocak tarihlerinde yapılacak bursluluk sınavımız için yerinizi şimdi ayırtın.
           </p>
         </div>
