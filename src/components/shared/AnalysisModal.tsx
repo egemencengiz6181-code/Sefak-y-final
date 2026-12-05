@@ -1,5 +1,6 @@
 "use client";
 
+import KvkkNotice from '@/components/shared/KvkkNotice';
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
@@ -332,6 +333,8 @@ export default function AnalysisModal() {
                         </button>
                       </div>
                     )}
+
+                  {step === 2 && <KvkkNotice className="mt-6" />}
 
                   {/* ── Navigation ───────────────────────────────────────── */}
                   {step < totalSteps && (

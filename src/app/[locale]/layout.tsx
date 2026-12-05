@@ -8,6 +8,7 @@ import Providers from './providers';
 import {locales} from '@/config/locales';
 import {getClientMessages} from '@/lib/client-messages';
 import { Inter } from 'next/font/google';
+import { SITE, DEFAULT_OG_IMAGE } from '@/config/site';
 import '../globals.css';
 
 const inter = Inter({
@@ -47,26 +48,34 @@ const JSON_LD = {
       '@type': ['EducationalOrganization', 'LocalBusiness'],
       '@id': `${ORIGIN}/#organization`,
       name: 'Sefaköy Final LGS Dershanesi',
-      alternateName: ['Sefaköy Final', 'Sefaköy Final Dershanesi', 'Final Sefaköy'],
+      legalName: SITE.legalName,
+      alternateName: ['Sefaköy Final', 'Sefaköy Final Dershanesi', 'Sefaköy Final Özel Öğretim Kursu', 'Sefaköy Final LGS Dershanesi', 'Final Sefaköy'],
       url: ORIGIN,
       logo: `${ORIGIN}/logos/sefak%C3%B6ylogo.png`,
       image: `${ORIGIN}/okul2/okul-giris.jpg`,
       description:
-        "İstanbul Küçükçekmece Sefaköy'de LGS ve YKS (TYT-AYT) hazırlık kursu. 4-8. sınıf ortaokul, 9-12. sınıf lise ve mezun grupları; deneyimli öğretmenler ve kişisel takip.",
+        "İstanbul Küçükçekmece Sefaköy'de LGS ve YKS (TYT-AYT) hazırlık kursu. 1-4. sınıf ödev desteği, 5-8. sınıf ortaokul, 9-12. sınıf lise ve mezun grupları; deneyimli öğretmenler ve kişisel takip.",
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Kartaltepe Mahallesi Halkalı Caddesi 2. Orkide Sokak No: 2',
+        streetAddress: SITE.streetAddress,
         addressLocality: 'Küçükçekmece',
         addressRegion: 'İstanbul',
         addressCountry: 'TR',
       },
-      areaServed: ['Sefaköy', 'Küçükçekmece', 'Halkalı', 'Bahçelievler', 'Avcılar', 'Bakırköy', 'İstanbul'].map(
+      geo: { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+      hasMap: 'https://www.google.com/maps/place/Sefak%C3%B6y+Final+%C3%96zel+%C3%96%C4%9Fretim+Kursu/@41.0043554,28.7982502,15z',
+      areaServed: ['Sefaköy', 'Küçükçekmece', 'Halkalı', 'Atakent', 'Kanarya', 'Bahçelievler', 'Avcılar', 'Bakırköy', 'İstanbul'].map(
         (name) => ({ '@type': 'Place', name })
       ),
-      telephone: '+902126011500',
-      email: 'sefakoy.finalabd@gmail.com',
+      telephone: SITE.phoneE164,
+      email: SITE.email,
+      parentOrganization: { '@type': 'EducationalOrganization', name: SITE.parentOrg, url: SITE.parentUrl },
+      contactPoint: [
+        { '@type': 'ContactPoint', telephone: SITE.phoneE164, contactType: 'customer service', areaServed: 'TR', availableLanguage: 'Turkish' },
+        { '@type': 'ContactPoint', telephone: '+905493880884', contactType: 'admissions', areaServed: 'TR', availableLanguage: 'Turkish' },
+      ],
       priceRange: '₺₺',
-      sameAs: ['https://www.instagram.com/sefakoyfinal/'],
+      sameAs: [...SITE.instagram, SITE.parentProfileUrl],
       knowsAbout: ['LGS hazırlık', 'YKS hazırlık', 'TYT', 'AYT', 'Bursluluk sınavı', 'Ortaokul takviye', 'Lise takviye', 'Özel ders'],
       openingHoursSpecification: [
         {
@@ -115,7 +124,14 @@ export async function generateMetadata({
     description: t('description'),
     keywords: [
       'Sefaköy LGS Dershanesi',
+      'Sefaköy LGS kursu',
+      'Sefaköy YKS kursu',
+      'Sefaköy dershane',
+      'Sefaköy özel öğretim kursu',
       'Küçükçekmece dershanesi',
+      'Küçükçekmece LGS kursu',
+      'Küçükçekmece YKS kursu',
+      'Halkalı dershane',
       'LGS hazırlık',
       'YKS hazırlık',
       'İstanbul dershaneleri',
@@ -129,31 +145,17 @@ export async function generateMetadata({
       'TYT AYT kursu',
     ],
     category: 'education',
-    alternates: {
-      canonical: `${origin}/${locale}`,
-    },
     openGraph: {
       type: 'website',
       locale: 'tr_TR',
       siteName: 'Sefaköy Final LGS Dershanesi',
       title: t('title'),
       description: t('description'),
-      url: `${origin}/${locale}`,
-      images: [
-        {
-          url: `${origin}/logos/sefak%C3%B6ylogo.png`,
-          width: 1200,
-          height: 630,
-          alt: 'Sefaköy Final LGS Dershanesi',
-        },
-      ],
-    },
+      url: `${origin}/${locale}`, images: [DEFAULT_OG_IMAGE] },
     twitter: {
       card: 'summary_large_image',
       title: t('title'),
-      description: t('description'),
-      images: [`${origin}/logos/sefak%C3%B6ylogo.png`],
-    },
+      description: t('description'), images: [DEFAULT_OG_IMAGE.url] },
     appleWebApp: {
       capable: true,
       title: 'Sefaköy Final',
@@ -202,7 +204,7 @@ export default async function LocaleLayout({
       <body className="bg-background text-foreground antialiased selection:bg-primary/30 min-h-screen relative font-sans" suppressHydrationWarning>
         <Providers locale={locale} messages={clientMessages}>
             <Navbar />
-            <main className="relative z-10 pb-20 md:pb-0">
+            <main id="main" className="relative z-10 pb-24 xl:pb-0">
               {children}
             </main>
             <Footer />

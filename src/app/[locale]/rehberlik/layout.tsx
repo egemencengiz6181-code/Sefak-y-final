@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 
 export async function generateMetadata({
@@ -29,12 +30,10 @@ export async function generateMetadata({
       title,
       description,
       url: path,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
+      locale: locale === 'en' ? 'en_US' : 'tr_TR', images: [DEFAULT_OG_IMAGE] },
     twitter: {
       title,
-      description,
-    },
+      description, images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 

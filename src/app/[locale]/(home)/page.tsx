@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import HeroMain from '@/components/ui/hero-main';
 import ServicesGrid from '@/components/sections/ServicesGrid';
@@ -37,12 +38,10 @@ export async function generateMetadata({
       title: t('title'),
       description: t('description'),
       url: `${origin}/${locale}`,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
+      locale: locale === 'en' ? 'en_US' : 'tr_TR', images: [DEFAULT_OG_IMAGE] },
     twitter: {
       title: t('title'),
-      description: t('description'),
-    },
+      description: t('description'), images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 

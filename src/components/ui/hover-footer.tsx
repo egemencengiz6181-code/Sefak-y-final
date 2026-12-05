@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Link } from "@/navigation";
 import { Mail, MapPin, Phone, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { SITE } from "@/config/site";
 
 // ── TextHoverEffect ───────────────────────────────────────────────────────────
 function TextHoverEffect({ text }: { text: string }) {
@@ -109,11 +110,28 @@ export default function HoverFooter() {
   const navLinks = [
     { name: nt("about"), href: "/about" },
     { name: nt("services"), href: "/services" },
-    { name: nt("references"), href: "/references" },
+    { name: nt("rankings"), href: "/derecelerimiz" },
+    { name: nt("scholarship"), href: "/bursluluk" },
+    { name: nt("blog"), href: "/blog" },
     { name: nt("contact"), href: "/contact" },
   ];
 
-  const socialLinks: { icon: React.ReactNode; href: string; label: string }[] = [];
+  const legalLinks = [
+    { name: "Gizlilik Politikası", href: "/gizlilik-politikasi" },
+    { name: "KVKK Aydınlatma Metni", href: "/kvkk-aydinlatma-metni" },
+  ];
+
+  const socialLinks: { icon: React.ReactNode; href: string; label: string }[] = SITE.instagram.map((href, i) => ({
+    href,
+    label: i === 0 ? "Sefaköy Final Instagram" : "Sefaköy Final LGS Instagram",
+    icon: (
+      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+      </svg>
+    ),
+  }));
 
   return (
     <footer className="relative overflow-hidden border-t border-black/5 dark:border-white/5 bg-transparent">
@@ -136,6 +154,10 @@ export default function HoverFooter() {
             </Link>
             <p className="text-sm text-slate-500 dark:text-white/30 leading-relaxed max-w-xs">
               {ft('brand_tagline')}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-white/40 leading-relaxed max-w-xs">
+              <span className="block font-semibold text-slate-700 dark:text-white/70">{SITE.legalName}</span>
+              {SITE.parentOrg} bünyesinde faaliyet gösteren özel öğretim kursudur.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((s, i) => (
@@ -176,15 +198,21 @@ export default function HoverFooter() {
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('contact')}</p>
             <ul className="space-y-4">
               <li>
-                <a href="mailto:sefakoy.finalabd@gmail.com" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto">
+                <a href={`mailto:${SITE.email}`} className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto break-all">
                   <Mail className="w-4 h-4 text-[#E21F26] shrink-0" />
-                  sefakoy.finalabd@gmail.com
+                  {SITE.email}
                 </a>
               </li>
               <li>
                 <a href="tel:+902126011500" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
                   <Phone className="w-4 h-4 text-[#E21F26] shrink-0" />
                   0 212 601 15 00
+                </a>
+              </li>
+              <li>
+                <a href={SITE.mobileHref} className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
+                  <Phone className="w-4 h-4 text-[#E21F26] shrink-0" />
+                  {SITE.mobile}
                 </a>
               </li>
               <li className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40">
@@ -200,12 +228,24 @@ export default function HoverFooter() {
           <TextHoverEffect text="FINAL YKS LGS" />
         </div>
 
+        {/* Legal links */}
+        <nav aria-label="Yasal metinler" className="pb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          {legalLinks.map((l) => (
+            <Link key={l.href} href={l.href} className="text-xs font-medium text-slate-500 dark:text-white/40 hover:text-[#E21F26] transition-colors pointer-events-auto">
+              {l.name}
+            </Link>
+          ))}
+          <a href={SITE.parentProfileUrl} target="_blank" rel="noopener" className="text-xs font-medium text-slate-500 dark:text-white/40 hover:text-[#E21F26] transition-colors pointer-events-auto">
+            {SITE.parentOrg}
+          </a>
+        </nav>
+
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-400 dark:text-white/20">
-            © {new Date().getFullYear()} Sefaköy Final LGS Dershanesi. {ft('rights_suffix')}
+        <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <p className="text-xs text-slate-400 dark:text-white/40">
+            © {new Date().getFullYear()} {SITE.legalName} · {SITE.parentOrg} kurumudur. {ft('rights_suffix')}
           </p>
-          <p className="text-xs text-slate-400 dark:text-white/20">
+          <p className="text-xs text-slate-400 dark:text-white/40">
             {ft('tagline')}
           </p>
         </div>

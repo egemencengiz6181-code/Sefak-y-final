@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 
+import { BLOG_POSTS } from '@/lib/blog';
+
 const origin = 'https://www.sefakoyfinal.com';
 const locales = ['tr'] as const;
 
@@ -24,14 +26,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   // ── Static routes ────────────────────────────────────────────────────────────
-  const staticPaths = ['', '/about', '/services', '/rehberlik', '/derecelerimiz', '/bursluluk', '/references', '/contact'];
+  const staticPaths = ['', '/about', '/services', '/rehberlik', '/derecelerimiz', '/bursluluk', '/references', '/blog', '/contact', '/gizlilik-politikasi', '/kvkk-aydinlatma-metni'];
 
   const staticEntries: MetadataRoute.Sitemap = staticPaths.flatMap((path) =>
     locales.map((locale) => ({
       url: `${origin}/${locale}${path}`,
       lastModified: now,
       changeFrequency: path === '' ? ('daily' as const) : ('weekly' as const),
-      priority: path === '' ? 1.0 : 0.8,
+      priority: path === '' ? 1.0 : path.startsWith('/gizlilik') || path.startsWith('/kvkk') ? 0.3 : 0.8,
       alternates: {
         languages: Object.fromEntries(
           locales.map((l) => [l, `${origin}/${l}${path}`])
@@ -55,5 +57,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
-  return [...staticEntries, ...serviceEntries];
+  // ── Blog posts ─────────────────────────────────────────────────────────────
+  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.flatMap((post) =>
+    locales.map((locale) => ({
+      url: `${origin}/${locale}/blog/${post.slug}`,
+      lastModified: new Date(post.dateModified),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }))
+  );
+
+  return [...staticEntries, ...serviceEntries, ...blogEntries];
 }

@@ -8,6 +8,8 @@ import Reveal from '@/components/shared/Reveal';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
 
 import LocationMap from '@/components/shared/LocationMap';
+import KvkkNotice from '@/components/shared/KvkkNotice';
+import { SITE } from '@/config/site';
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), { ssr: false, loading: () => <div className="h-64" /> });
 
 const INITIAL = { name: '', email: '', subject: '', message: '' };
@@ -99,10 +101,27 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.email')}</h3>
-                  <a href="mailto:sefakoy.finalabd@gmail.com" className="text-foreground/60 font-light leading-relaxed hover:text-[#E21F26] transition-colors block">
-                    sefakoy.finalabd@gmail.com
-                  </a>
+                  <div className="space-y-2">
+                    <a href={`mailto:${SITE.email}`} className="text-foreground/60 font-light leading-relaxed hover:text-[#E21F26] transition-colors block break-all">
+                      {SITE.email}
+                    </a>
+                    <a href={`mailto:${SITE.emailAlt}`} className="text-foreground/60 font-light leading-relaxed hover:text-[#E21F26] transition-colors block break-all">
+                      {SITE.emailAlt}
+                    </a>
+                  </div>
                 </div>
+              </div>
+
+              <div className="p-6 rounded-[28px] bg-white dark:bg-white/[0.03] border border-black/[0.07] dark:border-white/10">
+                <h3 className="text-lg font-semibold mb-3">Yasal Bilgiler</h3>
+                <dl className="grid grid-cols-[110px_1fr] gap-x-3 gap-y-2 text-sm">
+                  <dt className="text-foreground/50">Yasal unvan</dt>
+                  <dd className="text-foreground/80 font-medium">{SITE.legalName}</dd>
+                  <dt className="text-foreground/50">Kurum grubu</dt>
+                  <dd>
+                    <a href={SITE.parentProfileUrl} target="_blank" rel="noopener" className="text-foreground/80 underline underline-offset-2 hover:text-[#E21F26]">{SITE.parentOrg}</a>
+                  </dd>
+                </dl>
               </div>
             </div>
           </Reveal>
@@ -158,6 +177,8 @@ export default function ContactPage() {
                   className={`${inputClass} resize-none`}
                 />
               </div>
+
+              <KvkkNotice />
 
               <button
                 type="submit"

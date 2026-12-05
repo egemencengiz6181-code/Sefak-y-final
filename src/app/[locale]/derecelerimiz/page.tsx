@@ -12,7 +12,7 @@ export default async function RankingsPage() {
   const t = await getTranslations('Rankings');
 
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       {/* ── Hero Section ──────────────────────────────────────────────────── */}
       <section className="pt-36 pb-14 px-6 text-center">
         <div className="max-w-3xl mx-auto space-y-6">
@@ -37,6 +37,6 @@ export default async function RankingsPage() {
           />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -11,7 +11,7 @@ export default function MobileStickyButton() {
 
   return (
     <div
-      className="md:hidden fixed bottom-0 left-0 right-0 z-[100] px-4 pt-6 bg-gradient-to-t from-background/80 to-transparent pointer-events-none"
+      className="xl:hidden fixed bottom-0 left-0 right-0 z-[100] px-4 pt-6 bg-gradient-to-t from-background/80 to-transparent pointer-events-none"
       style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
     >
       {/* Opaque fill instead of backdrop-filter: a fixed, always-on-screen

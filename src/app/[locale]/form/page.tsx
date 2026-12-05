@@ -8,6 +8,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
+import KvkkNotice from '@/components/shared/KvkkNotice';
 
 interface FormData {
   studentName: string;
@@ -264,6 +265,8 @@ Not: ${form.note || 'Yok'}
                     className="w-full px-5 py-4 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E21F26]/40 focus:border-[#E21F26] outline-none transition-all text-foreground resize-none"
                   />
                 </div>
+
+                <KvkkNotice />
 
                 {/* Submit Button */}
                 <button

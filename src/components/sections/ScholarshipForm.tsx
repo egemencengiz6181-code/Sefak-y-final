@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { CheckCircle2, CalendarDays } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
+import KvkkNotice from '@/components/shared/KvkkNotice';
 
 export const EXAM_SESSIONS = [
   '9 Ocak Cumartesi 11.00',
@@ -240,6 +241,7 @@ export default function ScholarshipForm({ className }: { className?: string }) {
       </div>
 
       <p className="text-xs text-foreground/70 ml-1">(*) zorunlu alanlar</p>
+      <KvkkNotice className="ml-1" />
 
       {error && (
         <p className="text-sm text-[#E21F26] ml-1">Bir hata oluştu. Lütfen tekrar deneyin.</p>

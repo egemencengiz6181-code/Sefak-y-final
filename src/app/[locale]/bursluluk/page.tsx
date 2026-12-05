@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from '@/config/site';
 import type { Metadata } from 'next';
 import ScholarshipForm from '@/components/sections/ScholarshipForm';
 
@@ -17,14 +18,14 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url, languages: { tr: `${origin}/tr/bursluluk` } },
-    openGraph: { title, description, url, locale: 'tr_TR' },
-    twitter: { title, description },
+    openGraph: { title, description, url, locale: 'tr_TR', images: [DEFAULT_OG_IMAGE] },
+    twitter: { title, description, images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 
 export default function ScholarshipPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       <section className="pt-36 pb-10 px-6 text-center">
         <div className="max-w-3xl mx-auto space-y-6">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary/70">Sefaköy Final</p>
@@ -42,6 +43,6 @@ export default function ScholarshipPage() {
           <ScholarshipForm />
         </div>
       </section>
-    </main>
+    </div>
   );
 }

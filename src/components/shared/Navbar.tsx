@@ -17,6 +17,7 @@ interface NavItem {
   url: string
   icon: LucideIcon
   hasMegaMenu?: boolean
+  mobileOnly?: boolean
 }
 
 interface ServiceItem {
@@ -53,6 +54,7 @@ export default function Navbar() {
     { name: t('rankings'), url: "/derecelerimiz", icon: Trophy },
     { name: t('scholarship'), url: "/bursluluk", icon: ClipboardList },
     { name: t('references'), url: "/references", icon: Award },
+    { name: t('blog'), url: "/blog", icon: FileText, mobileOnly: true },
     { name: t('contact'), url: "/contact", icon: BookOpen },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t])
@@ -108,34 +110,34 @@ export default function Navbar() {
   return (
     <>
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-50 w-full px-6 md:px-12 flex items-center justify-between pointer-events-none transition-all duration-300",
+      "fixed top-0 left-0 right-0 z-50 w-full px-4 sm:px-6 xl:px-10 flex items-center justify-between pointer-events-none transition-all duration-300",
       isScrolled
         ? "py-2.5 bg-[#f4f4f8]/95 dark:bg-[#0a0a0f]/95 border-b border-black/[0.06] dark:border-white/[0.06] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.12)]"
         : "py-5 border-b border-transparent"
     )}>
       {/* Logo - Sol Taraf */}
-      <div className="pointer-events-auto w-[200px] md:w-[260px] flex items-center">
+      <div className="pointer-events-auto w-auto xl:w-[220px] 2xl:w-[260px] flex items-center shrink-0">
         <Link href="/" className="flex items-center">
           <Image 
                       src="/logos/sefak%C3%B6ylogo.png"
             alt="Sefaköy Final LGS Dershanesi" 
             width={240} 
             height={72} 
-            className={cn("w-auto object-contain transition-all duration-300", isScrolled ? "h-[52px] md:h-[60px]" : "h-[64px] md:h-[80px]")}
+            className={cn("w-auto object-contain transition-all duration-300", isScrolled ? "h-[48px] xl:h-[56px]" : "h-[56px] xl:h-[72px]")}
             priority
           />
         </Link>
       </div>
 
       {/* Nav Linkleri - Orta Kısım (sadece desktop) */}
-      <div className="pointer-events-auto hidden md:flex flex-col items-center">
+      <div className="pointer-events-auto hidden xl:flex flex-col items-center">
         <div className={cn(
           "flex items-center gap-1 py-1 px-1 rounded-full relative max-w-fit transition-all duration-300",
           "bg-white dark:bg-neutral-900",
           "border border-black/[0.08] dark:border-white/[0.08]",
           "shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)]"
         )}>
-          {navItems.map((item) => {
+          {navItems.filter((item) => !item.mobileOnly).map((item) => {
             const isActive = activeTab === item.name
 
             return (
@@ -148,7 +150,7 @@ export default function Navbar() {
                 <Link
                   href={item.url}
                   className={cn(
-                    "relative cursor-pointer text-sm font-semibold whitespace-nowrap px-4 xl:px-5 py-2 rounded-full transition-colors flex items-center gap-2",
+                    "relative cursor-pointer text-sm font-semibold whitespace-nowrap px-3 2xl:px-4 py-2 rounded-full transition-colors flex items-center gap-2",
                     "text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white",
                     isActive && "text-[#E21F26] dark:text-white"
                   )}
@@ -204,15 +206,17 @@ export default function Navbar() {
       </div>
 
       {/* Sağ taraf - Analiz butonu (sadece desktop) */}
-      <div className="pointer-events-auto hidden md:flex items-center justify-end w-[225px]">
+      <div className="pointer-events-auto hidden xl:flex items-center justify-end xl:w-[220px] 2xl:w-[260px] shrink-0">
         <AnalysisModal />
       </div>
 
       {/* Hamburger butonu (sadece mobil) */}
       <button
-        className="pointer-events-auto md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-neutral-900 border border-black/10 dark:border-white/10 text-black dark:text-white shadow-sm"
+        className="pointer-events-auto xl:hidden flex items-center justify-center w-11 h-11 rounded-full bg-white dark:bg-neutral-900 border border-black/10 dark:border-white/10 text-black dark:text-white shadow-sm"
         onClick={() => setIsMobileOpen((v) => !v)}
-        aria-label="Menüyü aç/kapat"
+        aria-label={isMobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+        aria-expanded={isMobileOpen}
+        aria-controls="mobile-menu"
       >
         {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
@@ -221,9 +225,11 @@ export default function Navbar() {
     {/* Mobil Menü Overlay — CSS transition */}
     <div
       className={cn(
-        "mobile-menu-overlay fixed inset-0 z-40 flex flex-col bg-[#f4f4f8] dark:bg-[#0a0a0f] md:hidden",
+        "mobile-menu-overlay fixed inset-0 z-[110] flex flex-col bg-[#f4f4f8] dark:bg-[#0a0a0f] xl:hidden",
         isMobileOpen && "open"
       )}
+      id="mobile-menu"
+      aria-hidden={!isMobileOpen}
     >
           {/* Üst bar */}
           <div className="flex items-center justify-between px-6 py-5 border-b border-black/10 dark:border-white/10">

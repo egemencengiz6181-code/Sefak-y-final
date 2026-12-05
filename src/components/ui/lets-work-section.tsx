@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
+import KvkkNotice from '@/components/shared/KvkkNotice';
+import { SITE } from '@/config/site';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -82,13 +84,13 @@ export default function LetsWorkSection() {
                 </button>
 
                 <a
-                  href="mailto:sefakoy.finalabd@gmail.com"
+                  href={`mailto:${SITE.email}`}
                   className="flex items-center gap-3 text-white/70 hover:text-white transition-colors group min-w-0"
                 >
                   <span className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white/10 transition-all shrink-0">
                     <Mail className="w-5 h-5" />
                   </span>
-                  <span className="text-sm sm:text-base truncate">sefakoy.finalabd@gmail.com</span>
+                  <span className="text-sm sm:text-base truncate">{SITE.email}</span>
                 </a>
               </div>
             </div>
@@ -113,6 +115,7 @@ export default function LetsWorkSection() {
                       </div>
                       <input type="tel" className={inputCls} placeholder={ct('form.phone_placeholder')} value={form.phone} onChange={e => set('phone', e.target.value)} />
                       <textarea rows={4} className={`${inputCls} resize-none`} placeholder={ct('form.message_placeholder')} value={form.message} onChange={e => set('message', e.target.value)} />
+                      <KvkkNotice />
                       <button
                         type="submit"
                         disabled={loading}
