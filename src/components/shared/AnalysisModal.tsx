@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
+import { trackLead } from '@/lib/track-lead';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -159,6 +160,7 @@ export default function AnalysisModal() {
       });
       const data = await res.json();
       console.log("[AnalysisModal] Response:", data);
+      if (res.ok) await trackLead({ phone: form.phone, email: form.email });
       setSuccess(true);
       showSuccessPopup();
       setStep(totalSteps);

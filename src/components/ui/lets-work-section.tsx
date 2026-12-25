@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
+import { trackLead } from '@/lib/track-lead';
 import KvkkNotice from '@/components/shared/KvkkNotice';
 import { SITE } from '@/config/site';
 
@@ -23,11 +24,12 @@ export default function LetsWorkSection() {
     if (!form.name || !form.email) return;
     setLoading(true);
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'contact', ...form }),
       });
+      if (res.ok) await trackLead({ phone: form.phone, email: form.email });
       setSent(true);
       showSuccessPopup();
     } catch (err) {

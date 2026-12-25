@@ -8,6 +8,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
+import { trackLead } from '@/lib/track-lead';
 import KvkkNotice from '@/components/shared/KvkkNotice';
 
 interface FormData {
@@ -75,6 +76,7 @@ Not: ${form.note || 'Yok'}
       });
 
       if (res.ok) {
+        await trackLead({ phone: form.phone, email: form.email });
         setSuccess(true);
         showSuccessPopup();
       } else {

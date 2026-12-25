@@ -8,7 +8,7 @@ import Providers from './providers';
 import {locales} from '@/config/locales';
 import {getClientMessages} from '@/lib/client-messages';
 import { Inter } from 'next/font/google';
-import { SITE, DEFAULT_OG_IMAGE } from '@/config/site';
+import { SITE, DEFAULT_OG_IMAGE, GTM_ID } from '@/config/site';
 import '../globals.css';
 
 const inter = Inter({
@@ -190,6 +190,15 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         {/* No font preconnect: next/font self-hosts Inter from /_next/static,
             so the browser never contacts fonts.googleapis.com. */}

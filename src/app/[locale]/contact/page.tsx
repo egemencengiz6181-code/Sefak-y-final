@@ -6,6 +6,7 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Reveal from '@/components/shared/Reveal';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
+import { trackLead } from '@/lib/track-lead';
 
 import LocationMap from '@/components/shared/LocationMap';
 import KvkkNotice from '@/components/shared/KvkkNotice';
@@ -33,6 +34,7 @@ export default function ContactPage() {
         body: JSON.stringify(form),
       });
       if (!res.ok) throw new Error('request failed');
+      await trackLead({ email: form.email });
       setForm(INITIAL);
       setStatus('sent');
       showSuccessPopup();

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { CheckCircle2, CalendarDays } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { showSuccessPopup } from '@/components/shared/SuccessPopup';
+import { trackLead } from '@/lib/track-lead';
 import KvkkNotice from '@/components/shared/KvkkNotice';
 
 export const EXAM_SESSIONS = [
@@ -122,6 +123,7 @@ export default function ScholarshipForm({ className }: { className?: string }) {
         body: JSON.stringify({ type: 'scholarship', ...form }),
       });
       if (!res.ok) throw new Error('request failed');
+      await trackLead({ phone: form.parentPhone });
       setSuccess(true);
       showSuccessPopup();
       setForm(INITIAL);

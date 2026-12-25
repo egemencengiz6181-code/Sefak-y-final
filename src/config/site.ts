@@ -30,6 +30,9 @@ export const SITE = {
   ],
 } as const;
 
+/** Google Tag Manager container */
+export const GTM_ID = 'GTM-KSCWDFL3';
+
 /** Default social-share image (1200×630), used when a page has no own image. */
 export const DEFAULT_OG_IMAGE = {
   url: '/og-image.jpg',
